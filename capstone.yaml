@@ -1,0 +1,30 @@
+name: ai-image-understanding-content-matching-engine
+run: uvicorn app.main:app --host 0.0.0.0 --port 8000
+seed: |
+  docker compose up -d
+  curl -X POST http://localhost:8000/images/process-batch
+  python -m scripts.seed_posts
+test: pytest
+base_url: http://localhost:8000
+endpoints:
+  - method: POST
+    path: /images/process-batch
+    description: Run vision tagging + embedding batch job over data/images/
+  - method: GET
+    path: /images
+    description: List all tagged images
+  - method: GET
+    path: /images/costs
+    description: Per-call cost log summary
+  - method: POST
+    path: /posts
+    description: Create a blog post
+  - method: GET
+    path: /posts/{post_id}/images
+    description: Get ranked image suggestion for a post, guarded against mismatches
+  - method: GET
+    path: /review
+    description: List pending suggestions awaiting human review
+  - method: POST
+    path: /review/{suggestion_id}
+    description: Approve or reject a suggestion
