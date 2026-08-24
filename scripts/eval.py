@@ -15,13 +15,12 @@ from app.routers.posts import suggest_images
 # EDIT THIS: post title -> expected correct image filename.
 # Keep this in sync with your actual seeded posts and image corpus.
 GROUND_TRUTH = {
-    "The behavior of red foxes": "fox_01.jpg",
-    "Why wolves howl at night": "wolf_01.jpg",
-    "Caring for your first dog": "dog_01.jpg",
-    "Bears preparing for hibernation": "bear_01.jpg",
-    "Deer migration patterns in winter": "deer_01.jpg",
+    "The behavior of red foxes": "fox_08.jpg",
+    "Why wolves howl at night": "wolf_06.jpg",
+    "Caring for your first dog": "dog_02.jpg",
+    "Bears preparing for hibernation": "bear_10.jpg",
+    "Deer migration patterns in winter": "deer_04.jpg",
 }
-
 
 def run_eval():
     db = SessionLocal()

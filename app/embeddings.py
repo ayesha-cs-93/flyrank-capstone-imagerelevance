@@ -16,7 +16,7 @@ logger = logging.getLogger("embeddings")
 
 genai.configure(api_key=settings.gemini_api_key)
 
-EMBEDDING_MODEL = "models/text-embedding-004"
+EMBEDDING_MODEL = "models/gemini-embedding-001"
 ESTIMATED_COST_PER_EMBED_CALL = 0.0
 MAX_RETRIES = 3
 

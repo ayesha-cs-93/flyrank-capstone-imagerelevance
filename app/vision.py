@@ -21,7 +21,7 @@ logger = logging.getLogger("vision")
 
 genai.configure(api_key=settings.gemini_api_key)
 
-MODEL_NAME = "gemini-1.5-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 MAX_RETRIES = 3
 BACKOFF_BASE_SECONDS = 2
 
